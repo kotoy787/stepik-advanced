@@ -65,3 +65,28 @@ print(
         ip_access_lists,
     )
 ) 
+
+# Написать функцию которая принимает 2 аргумента
+# data1 - первый словарь, data2 - второй словарь
+# Нужно вывести результат сравнения словарей в словаре
+# added - ключ есть в втором но отсутствует в первом
+# deleted - ключ есть в первом но отсутствует во втором
+# changed - ключ есть и в первом и во втором но значения разные
+# unchanged - ключ и в первом и во втором и значения без изменений
+def dict_diff(data1, data2):
+    res = {} 
+    
+    for key in data1:
+        if key not in data2:
+            res[key] = "deleted"
+        else:
+             if data1[key] == data2[key]:
+                res[key] = "unchanged"
+             else:
+                res[key] = "changed"
+                
+    for key in data2:
+        if key not in data1:
+            res[key] = "added"
+                
+    return res            
