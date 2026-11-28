@@ -160,7 +160,7 @@ for _ in range(m):
 for car_id in durations:
     if car_id in arrivals:
         arrive_time = arrivals[car_id]
-        leave_time = departures[car_id]
+        leave_time = durations[car_id]
             
         if leave_time < arrive_time:
             leave_time += 24 * 60
@@ -172,3 +172,5 @@ for car_id in durations:
             print(f"{car_id}: {cost_parking}₽")
         else:
             print(f"{car_id}: оплата не взимается")                                     
+            
+    
