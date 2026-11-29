@@ -90,3 +90,68 @@ def dict_diff(data1, data2):
             res[key] = "added"
                 
     return res            
+
+# Нужно написать функцию которая принамает 2 аргумента
+# url адрес сайта
+# query словарь с параметрами
+# Нужно вывести query string со значениями разделенными символами = 
+# Которые указываются после символа ?
+# Если параметров несколько нужно разделить их &
+def add_query_string(url, query):
+    if not query:
+        return url
+    
+    params = ""
+    for key, value in query.items():
+        pair = str(key) + "=" + str(value) 
+        
+        if params == "":
+            params = pair
+        else:
+            params = params + "&" + pair
+        
+    return url + "?" + params
+
+print(add_query_string('pygen.ru', {'per': '10', 'page': 1}))
+
+# Нужно написать функцию списка продуктов с заменой продуктов на эмодзи
+# Если эмодзи есть в списке то нужно заменить слово на него
+def print_product_list(product_list):
+    products = {
+    'яблоко': '🍎', 'хлеб': '🍞', 'конфеты': '🍬', 'лимон': '🍋',
+    'морковь': '🥕', 'огурец': '🥒', 'помидор': '🍅', 'яйцо': '🥚',
+    'чеснок': '🧄', 'авокадо': '🥑', 'спички': '🥢', 'соль': '🧂',
+    'филе говядины': '🥩', 'киви': '🥝', 'лук': '🧅', 'сыр': '🧀',
+}
+    res = {}
+    
+    for product in product_list:
+        if product in products:
+            key = products[product]
+        else:
+            key = product
+            
+        res[key] = product_list.count(product)
+        
+    for key, value in res.items():
+        print(f"{key}: {value}")
+
+# Написать функцию которая проверяет
+# Можно ли из букв letters собрать слово word
+def scrabble(letters, word):
+    letters = letters.lower()
+    word = word.lower()
+    
+    letters_count = {}
+    for ch in letters:
+        letters_count[ch] = letters_count.get(ch, 0) + 1
+        
+    word_count = {}
+    for ch in word:
+        word_count[ch] = word_count.get(ch, 0) + 1    
+    
+    for ch, need in word_count.items():
+        if letters_count.get(ch, 0) < need:
+            return False
+        
+    return True
