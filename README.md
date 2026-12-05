@@ -15,8 +15,8 @@
 - [x] 09. Итоговая работа на множества
 - [x] 10. Словари (dict) 
 - [x] 11. Итоговая работа на словари 
-- [x] 12. Модули random и string (Завершено)
-- [ ] 13. Модули decimal, fraction и complex (В процессе)
+- [x] 12. Модули random и string 
+- [x] 13. Модули decimal, fraction и complex (Завершено)
 - [ ] 15. Функции (продвинутый уровень)
 - [ ] 16. Встроенные функции (map, filter, zip, lambda)
 - [ ] 17. Работа с файлами
@@ -70,7 +70,9 @@
   - `12.3_monte_carlo_bogosort.py` - метод Монте-Карло и Bogosort
 
 - `13_decimal_fraction_complex` - модули decimal, fraction и complex
-  - `13.1_decima.py` - модуль decimal
+  - `13.1_decimal.py` - модуль decimal
+  - `13.2_fraction.py` - модуль fraction
+  - `13.3_complex.py` - тип данных complex
 
 - `exams` - папка с экзаменами
   - `5_exam_matrices.py` - экзамен по матрицам
@@ -108,3 +110,4 @@
 - **02.12.2026** - сделал половину 12.2 random (Часть 2)
 - **03.12.2026** - завершил 12.3 метод Монте-Карло и Bogosort, завершил 12.2 random (Часть 2)
 - **04.12.2026** - завершил 13.1 модуль decimal
+- **05.12.2026** - завершил 13.3 тип данных complex, 13.2 модуль fraction
