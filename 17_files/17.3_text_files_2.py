@@ -75,3 +75,99 @@ with open(name_file, "r") as file:
                 total_sum += int(word)
         
     print(total_sum)
+    
+    
+# =============================================================================
+# Задача 6: Статистика файла (буквы, слова, строки)
+# Описание: file.seek(0) возвращает курсор в начало файла, 
+# чтобы прочитать его трижды без повторного открытия.
+# string.ascii_letters содержит все латинские буквы.
+# =============================================================================
+import string
+name_file = input()
+
+with open(name_file, "r") as file:
+    text = file.read().split()
+    words = len(text)
+    
+    file.seek(0)
+    lines = len(file.readlines())
+    
+    file.seek(0)
+    letters = sum(1 for char in file.read() if char in string.ascii_letters)
+    
+    print(f'''Input file contains:
+{letters} letters
+{words} words
+{lines} lines''')
+    
+
+# =============================================================================
+# Задача 7: Генератор случайных имен
+# Описание: Открытие двух файлов одновременно в одном with. 
+# read().split() создает список, choice() выбирает случайные элементы.
+# =============================================================================
+from random import choice
+
+def generate_name(first_names, last_names):
+    with open(first_names, "r") as file_names, open(last_names, "r") as file_surnames:
+        names = file_names.read().split()
+        surnames = file_surnames.read().split()
+        
+        return f"{choice(names)} {choice(surnames)}"
+
+
+# =============================================================================
+# Задача 8: Фильтрация стран по населению
+# Описание: split('\t') разбивает строку по табуляции (так как в названиях 
+# стран есть пробелы). startswith('G') проверяет первую букву.
+# =============================================================================
+name_file = input()
+
+with open(name_file, "r") as file:
+    for line in file:
+        country, population = line.strip().split('\t')
+        
+        if country.startswith('G') and int(population) > 500000:
+            print(country)
+
+
+# =============================================================================
+# Задача 9: Чтение CSV-файла в список словарей
+# Описание: lst[0] — это заголовки (ключи). 
+# zip(lst[0], lst[i]) создает пары (ключ, значение) для каждой строки.
+# =============================================================================
+def read_csv(name_file):
+    with open(name_file, "r") as file:
+        
+        lst = [x.replace('\n', '').split(',') for x in file.readlines()]
+        dic = [{k: v for k, v in zip(lst[0], lst[i])} for i in range(1, len(lst))]
+        
+        return dic
+
+
+# =============================================================================
+# Задача 10: Размер не имеет значения (сортировка файлов по размеру)
+# Описание: len(text) + text.count("\n") считает размер в байтах (где \n весит 2).
+# Сортировка: key=lambda x: (-x[1], x[0]). Минус перед размером делает 
+# сортировку по убыванию, имя сортирует по алфавиту при равных размерах.
+# =============================================================================
+n = int(input())
+res = []
+
+for i in range(n):
+    name_file = input()
+    
+    with open(name_file, "r") as file:
+        text = file.read() 
+        size = len(text) + text.count("\n")  
+        res.append((name_file, size))
+
+res.sort(key=lambda x: (-x[1], x[0])) 
+
+for name, size in res:
+    print(f"{name} {size}B")
+
+
+# =============================================================================
+# =============================================================================
